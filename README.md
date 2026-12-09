@@ -14,7 +14,6 @@ git clone https://github.com/MMRIZE/MMM-ModuleMonkeyPatch
 ```sh
 cd ~/MagicMirror/modules/MMM-ModuleMonkeyPatch
 git pull
-npm install
 ```
 
 Restart MagicMirror after updating the module.
@@ -52,11 +51,11 @@ When you need some modification of existing modules, but do not want to edit the
 But.. I think rare people will use this module. :D. This was my half-day weekend killing-time project.
 
 ## Limitation
-- This module works after `ALL_MODULES_STARTED` notfication, that means you cannot override `start` method.
+- This module works after `ALL_MODULES_STARTED` notification, that means you cannot override `start` method.
 
-## History
-### 1.0.0 (2023-07-29)
-- Released.
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for details.
 
 ## Author
 - Seongnoh Yi (eouia0819@gmail.com)
