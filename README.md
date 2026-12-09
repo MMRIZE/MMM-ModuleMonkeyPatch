@@ -1,13 +1,26 @@
 # MMM-ModuleMonkeyPatch
 MagicMirror module to make monkeypatching other module.
 
+![Monkey mascot](monkey.png)
+
 ## Installation
 ```sh
 cd <MAGICMIRROR DIRECTORY>/modules
 git clone https://github.com/MMRIZE/MMM-ModuleMonkeyPatch
 ```
 
+## Update
+
+```sh
+cd ~/MagicMirror/modules/MMM-ModuleMonkeyPatch
+git pull
+npm install
+```
+
+Restart MagicMirror after updating the module.
+
 ## Configuration
+
 ```js
 {
   module: "MMM-ModuleMonkeyPatch",
@@ -15,18 +28,20 @@ git clone https://github.com/MMRIZE/MMM-ModuleMonkeyPatch
     patches: [
       {
         module: "MMM-Something",
-        method: "getDom", // Or Whatever method that module has.
+        method: "getDom", // Or whatever method that module has.
         patch: function (original, args) {
           console.log('patch-start')
-          let ret = original(args) // Or do something by yourself
+          let ret = original(args) // Or do something by yourself.
           console.log('patch-end')
-          return ret // return expected return of origianl method.
-        }
+          return ret // Return the expected value of the original method.
+        },
       }, // You can add more patches.
-    ]
-  }
+    ],
+  },
+},
 ```
-This will replace `original` method of the module with `patch` function.
+
+This replaces the original method of the module with the `patch` function.
 
 `patch` function would be bound to the original module, so you can use `this` context in the function.
 
