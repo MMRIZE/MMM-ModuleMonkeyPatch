@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "patches": {
+      "type": "array",
+      "description": "Methods of other MagicMirror modules to patch",
+      "items": {
+        "$ref": "#/$defs/patch"
+      }
+    }
+  },
+  "$defs": {
+    "patch": {
+      "type": "object",
+      "required": [
+        "module",
+        "method",
+        "patch"
+      ],
+      "properties": {
+        "module": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name of the MagicMirror module to patch"
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Method name to replace on the selected module"
+        },
+        "patch": {
+          "description": "Callback receiving the bound original method and its arguments"
+        }
+      }
+    }
+  }
+}
