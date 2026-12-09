@@ -4,7 +4,7 @@ Module.register("MMM-ModuleMonkeyPatch", {
     ]
   }, 
 
-  notificationReceived: function (notification, payload, sender) {
+  notificationReceived: function (notification) {
     if (notification === "ALL_MODULES_STARTED") {
       this.patchModules()
     }
